@@ -1,1 +1,1 @@
-[![Salvatore Cuzzilla's GitHub Stats](https://awesome-github-stats.azurewebsites.net/user-stats/scuzzilla?theme=onedark)](https://git.io/awesome-stats-card)
+[![Salvatore Cuzzilla's GitHub Stats](https://github-readme-stats.vercel.app/api?username=scuzzilla&theme=onedark&show_icons=true)](https://github.com/anuraghazra/github-readme-stats)
