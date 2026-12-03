@@ -1,0 +1,62 @@
+# Regenerates the profile stats cards with jstrieb/github-stats and commits
+# them to the "generated" branch, which README.md embeds. No third-party
+# hosting is involved, so the images cannot go down with someone else's server.
+#
+# Required repository secret: ACCESS_TOKEN
+#   A classic personal access token with read:user, user:email and repo scopes.
+# Optional secrets: EXCLUDE_REPOS, EXCLUDE_LANGS (comma-separated, globs allowed).
+name: Generate Stats Images
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_STATS_VERSION: "2.0.1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Download the github-stats CLI
+        run: |
+          curl --fail --location --silent --show-error \
+            --output "$RUNNER_TEMP/github-stats" \
+            "https://github.com/jstrieb/github-stats/releases/download/${GITHUB_STATS_VERSION}/github-stats_x86_64-linux"
+          chmod +x "$RUNNER_TEMP/github-stats"
+          "$RUNNER_TEMP/github-stats" --version
+
+      - name: Switch to the generated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin generated; then
+            git checkout -B generated FETCH_HEAD
+          else
+            git checkout --orphan generated
+            git rm -rf --quiet .
+          fi
+
+      - name: Generate images
+        run: '"$RUNNER_TEMP/github-stats"'
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          EXCLUDE_REPOS: ${{ secrets.EXCLUDE_REPOS }}
+          EXCLUDE_LANGS: ${{ secrets.EXCLUDE_LANGS }}
+          EXCLUDE_PRIVATE: "false"
+          SILENT: "true"
+          # Upstream works around GitHub's flaky contributor-stats API with retries.
+          MAX_RETRIES: "5"
+
+      - name: Commit and push
+        run: |
+          git add overview.svg languages.svg
+          git commit -m "Update generated stats images" || echo "Nothing changed"
+          git push origin generated
