@@ -2,6 +2,10 @@
 # them to the "generated" branch, which README.md embeds. No third-party
 # hosting is involved, so the images cannot go down with someone else's server.
 #
+# The tool is built from source at a pinned commit because the last release
+# binary (2.0.1) crashes with "UnexpectedToken" on a broken GitHub endpoint;
+# the fix (jstrieb/github-stats#153) is only on master.
+#
 # Required repository secret: ACCESS_TOKEN
 #   A classic personal access token with read:user, user:email and repo scopes.
 # Optional secrets: EXCLUDE_REPOS, EXCLUDE_LANGS (comma-separated, globs allowed).
@@ -21,16 +25,30 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     env:
-      GITHUB_STATS_VERSION: "2.0.1"
+      # master as of 2026-04-28, includes the fix for issue #153
+      GITHUB_STATS_REF: ef574fae2ce8311f3e1ebb43e07c0c0fae0a41b6
+      ZIG_VERSION: "0.16.0"
     steps:
       - uses: actions/checkout@v6
 
-      - name: Download the github-stats CLI
+      - name: Check out github-stats source
+        uses: actions/checkout@v6
+        with:
+          repository: jstrieb/github-stats
+          ref: ${{ env.GITHUB_STATS_REF }}
+          path: _github-stats-src
+
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+
+      - name: Build the github-stats CLI
         run: |
-          curl --fail --location --silent --show-error \
-            --output "$RUNNER_TEMP/github-stats" \
-            "https://github.com/jstrieb/github-stats/releases/download/${GITHUB_STATS_VERSION}/github-stats_x86_64-linux"
-          chmod +x "$RUNNER_TEMP/github-stats"
+          cd _github-stats-src
+          zig build
+          cp zig-out/bin/github-stats "$RUNNER_TEMP/github-stats"
+          cd ..
+          rm -rf _github-stats-src
           "$RUNNER_TEMP/github-stats" --version
 
       - name: Switch to the generated branch
@@ -51,6 +69,7 @@ jobs:
           EXCLUDE_REPOS: ${{ secrets.EXCLUDE_REPOS }}
           EXCLUDE_LANGS: ${{ secrets.EXCLUDE_LANGS }}
           EXCLUDE_PRIVATE: "false"
+          # Keep logs quiet so private repository names never reach public logs.
           SILENT: "true"
           # Upstream works around GitHub's flaky contributor-stats API with retries.
           MAX_RETRIES: "5"
