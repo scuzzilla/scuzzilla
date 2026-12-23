@@ -134,31 +134,31 @@ div.ellipsis {
 <span class="progress">
 <span style="
   background-color: #555555; 
-  width: 81.741%;
+  width: 81.833%;
 " class="progress-item"></span><span style="
   background-color: #f34b7d; 
-  width: 9.507%;
+  width: 9.459%;
 " class="progress-item"></span><span style="
   background-color: #3572A5; 
-  width: 3.985%;
+  width: 3.965%;
 " class="progress-item"></span><span style="
   background-color: #89e051; 
-  width: 2.251%;
+  width: 2.239%;
 " class="progress-item"></span><span style="
   background-color: #000; 
-  width: 0.808%;
+  width: 0.804%;
 " class="progress-item"></span><span style="
   background-color: #427819; 
-  width: 0.465%;
+  width: 0.463%;
 " class="progress-item"></span><span style="
   background-color: #336790; 
-  width: 0.413%;
+  width: 0.411%;
 " class="progress-item"></span><span style="
   background-color: #DA3434; 
-  width: 0.392%;
+  width: 0.390%;
 " class="progress-item"></span><span style="
   background-color: #384d54; 
-  width: 0.302%;
+  width: 0.300%;
 " class="progress-item"></span><span style="
   background-color: #ecdebe; 
   width: 0.083%;
@@ -185,7 +185,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">C</span>
-  <span class="percent">81.74%</span>
+  <span class="percent">81.83%</span>
 </li>
 <li style="animation-delay: 300ms;">
   <svg 
@@ -201,7 +201,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">C++</span>
-  <span class="percent">9.51%</span>
+  <span class="percent">9.46%</span>
 </li>
 <li style="animation-delay: 450ms;">
   <svg 
@@ -217,7 +217,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Python</span>
-  <span class="percent">3.99%</span>
+  <span class="percent">3.97%</span>
 </li>
 <li style="animation-delay: 600ms;">
   <svg 
@@ -233,7 +233,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Shell</span>
-  <span class="percent">2.25%</span>
+  <span class="percent">2.24%</span>
 </li>
 <li style="animation-delay: 750ms;">
   <svg 
@@ -249,7 +249,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">M4</span>
-  <span class="percent">0.81%</span>
+  <span class="percent">0.80%</span>
 </li>
 <li style="animation-delay: 900ms;">
   <svg 
